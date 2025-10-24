@@ -1,50 +1,44 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 1.0.0 → 2.0.0 (MAJOR: shifting from generic spec-kit to Python calculator specific)
+- Modified principles: All principles updated to focus on Python calculator development
+- Added sections: None
+- Removed sections: None
+- Templates requiring updates: ⚠ pending - .specify/templates/spec-template.md, .specify/templates/plan-template.md, .specify/templates/tasks-template.md
+- Follow-up TODOs: None
+-->
+# Python Calculator Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Python Language Standards
+All calculator implementations MUST be written in Python following PEP 8 style guidelines. Code MUST use proper type hints, docstrings, and follow idiomatic Python practices to ensure readability and maintainability.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Test-Driven Development (NON-NEGOTIABLE)
+All calculator functionality MUST have comprehensive unit tests before implementation. Each operation (addition, subtraction, multiplication, division) MUST be testable with edge cases, error conditions, and boundary values verified before functionality is accepted.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Error Handling and Validation
+The calculator MUST handle all error conditions gracefully (division by zero, invalid input, overflow conditions). Error messages MUST be clear and helpful to users, and the calculator MUST never crash on valid or invalid input.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Functional Requirements First
+Calculator operations MUST be implemented in order of core functionality: basic arithmetic operations first, then advanced functions (exponents, roots, etc.), then user interface considerations. Each function MUST be independently testable and robust before adding complexity.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Minimal Viable Product Approach
+The calculator MUST start with basic arithmetic operations (+, -, *, /) as the minimal viable product. Additional features MUST be implemented incrementally after core functionality is stable and well-tested.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Additional Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Performance Requirements
+Calculator operations MUST execute efficiently with response times under 100ms for basic operations. The implementation SHOULD optimize for readability and correctness over premature optimization.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Input/Output Standards
+Calculator MUST accept numeric inputs in standard formats and provide results in standard decimal notation. The interface MUST be clear and intuitive for users to perform calculations.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Code Quality Standards
+All code MUST pass linting with pylint or flake8. Code coverage MUST be at least 90% for all calculator operations. Code reviews MUST verify adherence to Python best practices before merging.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution serves as the source of truth for all development decisions in the Python calculator project. All implementation activities must align with these principles. Changes to the codebase require peer review to verify compliance with these principles.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 2.0.0 | **Ratified**: 2025-10-24 | **Last Amended**: 2025-10-24

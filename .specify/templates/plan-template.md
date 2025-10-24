@@ -15,23 +15,29 @@
   ACTION REQUIRED: Replace the content in this section with the technical details
   for the project. The structure here is presented in advisory capacity to guide
   the iteration process.
+  
+  CRITICAL: All technical decisions MUST comply with Python Language Standards and 
+  Error Handling principles from the project constitution.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: Python 3.11+ (per Python Language Standards principle)  
+**Primary Dependencies**: [e.g., pytest for testing, any calculator-specific libraries or NEEDS CLARIFICATION]  
+**Storage**: [if applicable, e.g., JSON files, SQLite, or N/A - based on calculator requirements]  
+**Testing**: pytest (per Test-Driven Development principle - comprehensive unit tests required before implementation)  
+**Target Platform**: Cross-platform Python runtime (Windows, macOS, Linux) 
+**Project Type**: [CLI application, GUI app, or library - based on calculator requirements]  
+**Performance Goals**: Calculator operations complete in under 100ms (per Performance Requirements principle)  
+**Constraints**: [domain-specific, e.g., graceful error handling for division by zero, proper type hints, 90%+ test coverage per Code Quality Standards]  
+**Scale/Scope**: [domain-specific, e.g., single-user calculator, multiple operations per session]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+*GATE 1: Python Language Standards Compliance* - Code MUST follow PEP 8, have proper type hints, and docstrings
+*GATE 2: Test-Driven Development Compliance* - Test coverage MUST be defined BEFORE implementation, with comprehensive test cases for each function
+*GATE 3: Error Handling Compliance* - All error conditions MUST be handled gracefully per constitution
+*GATE 4: Code Quality Standards* - Code MUST pass linting and meet coverage requirements before merging
 
 ## Project Structure
 
@@ -53,46 +59,34 @@ specs/[###-feature]/
   for this feature. Delete unused options and expand the chosen structure with
   real paths (e.g., apps/admin, packages/something). The delivered plan must
   not include Option labels.
+  
+  CRITICAL: Structure MUST support Test-Driven Development and Error Handling requirements
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+# Python Calculator Project Structure
+calculator/
+├── __init__.py
+├── core/
+│   ├── __init__.py
+│   ├── operations.py      # Calculator operations (add, subtract, multiply, divide)
+│   └── errors.py          # Custom exception classes for calculator errors
+├── ui/
+│   ├── __init__.py
+│   └── cli.py             # Command-line interface (if applicable)
+├── utils/
+│   ├── __init__.py
+│   └── validators.py      # Input validation functions
+└── main.py                # Entry point
 
 tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+├── __init__.py
+├── test_operations.py     # Unit tests for calculator operations
+├── test_errors.py         # Unit tests for error handling
+└── test_ui.py             # Unit tests for UI components (if applicable)
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Structure Decision**: Python calculator with clear separation of concerns following Python best practices and enabling comprehensive test coverage as required by constitution.
 
 ## Complexity Tracking
 
@@ -100,5 +94,4 @@ directories captured above]
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+| [e.g., additional dependency] | [current need] | [why standard library insufficient per Python standards] |

@@ -8,22 +8,20 @@ description: "Task list template for feature implementation"
 **Input**: Design documents from `/specs/[###-feature-name]/`
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+**Tests**: The examples below include test tasks. Tests are MANDATORY for Python calculator as per Test-Driven Development principle in constitution.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: Can run in parallel (different files, no dependencies)
-- **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
+- **[Story]**: Which user story this belongs to (e.g., US1, US2, US3)
 - Include exact file paths in descriptions
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Python Calculator**: `calculator/` for source code, `tests/` for test files
+- Paths shown below assume Python calculator project - adjust based on plan.md structure
 
 <!-- 
   ============================================================================
@@ -40,7 +38,8 @@ description: "Task list template for feature implementation"
   - Tested independently
   - Delivered as an MVP increment
   
-  DO NOT keep these sample tasks in the generated tasks.md file.
+  CRITICAL: All tasks MUST follow Python Language Standards principle and 
+  Error Handling requirements from the constitution.
   ============================================================================
 -->
 
@@ -48,9 +47,10 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Create Python calculator project structure per implementation plan
+- [ ] T002 Initialize Python project with dependencies (pytest, linting tools)
+- [ ] T003 [P] Configure linting (pylint/flake8) and formatting (black/isort) tools per Python Language Standards
+- [ ] T004 [P] Set up virtual environment and requirements.txt
 
 ---
 
@@ -62,12 +62,11 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T005 Create calculator package structure per plan.md
+- [ ] T006 [P] Create custom exception classes in calculator/errors.py for error handling
+- [ ] T007 [P] Create base calculator class in calculator/core/ with proper error handling
+- [ ] T008 Configure test framework (pytest) with minimum 90% coverage requirement per Code Quality Standards
+- [ ] T009 Create configuration for type checking and documentation
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -75,25 +74,26 @@ Examples of foundational tasks (adjust based on your project):
 
 ## Phase 3: User Story 1 - [Title] (Priority: P1) 🎯 MVP
 
-**Goal**: [Brief description of what this story delivers]
+**Goal**: [Brief description of what this story delivers following MVP approach from constitution]
 
-**Independent Test**: [How to verify this story works on its own]
+**Independent Test**: [How to verify this story works on its own per Test-Driven Development principle]
 
-### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 1 (MANDATORY per constitution) ⚠️
 
-> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+> **CRITICAL: Write these tests FIRST, ensure they FAIL before implementation - per Test-Driven Development principle**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [US1] Unit test for basic arithmetic operations in tests/test_operations.py
+- [ ] T011 [P] [US1] Test for error handling (division by zero) in tests/test_errors.py
+- [ ] T012 [P] [US1] Test edge cases and boundary conditions per constitution requirements
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T013 [P] [US1] Implement basic addition function in calculator/core/operations.py with type hints
+- [ ] T014 [P] [US1] Implement basic subtraction function in calculator/core/operations.py with type hints
+- [ ] T015 [US1] Implement basic multiplication function in calculator/core/operations.py with type hints
+- [ ] T016 [US1] Implement basic division function in calculator/core/operations.py with proper error handling
+- [ ] T017 [US1] Add validation and error handling per Error Handling principle
+- [ ] T018 [US1] Add docstrings and ensure Python Language Standards compliance
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -101,21 +101,22 @@ Examples of foundational tasks (adjust based on your project):
 
 ## Phase 4: User Story 2 - [Title] (Priority: P2)
 
-**Goal**: [Brief description of what this story delivers]
+**Goal**: [Brief description of what this story delivers following functional requirements approach]
 
-**Independent Test**: [How to verify this story works on its own]
+**Independent Test**: [How to verify this story works on its own per Test-Driven Development principle]
 
-### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 2 (MANDATORY per constitution) ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T019 [P] [US2] Unit test for advanced operations in tests/test_operations.py
+- [ ] T020 [P] [US2] Test for additional error handling scenarios in tests/test_errors.py
+- [ ] T021 [P] [US2] Test integration with User Story 1 functionality
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T022 [P] [US2] Implement [advanced operation] in calculator/core/operations.py with type hints
+- [ ] T023 [US2] Implement [additional service] in calculator/services/ with proper error handling
+- [ ] T024 [US2] Integrate with User Story 1 components while maintaining independent testability
+- [ ] T025 [US2] Ensure Python Language Standards and Error Handling compliance
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -125,18 +126,19 @@ Examples of foundational tasks (adjust based on your project):
 
 **Goal**: [Brief description of what this story delivers]
 
-**Independent Test**: [How to verify this story works on its own]
+**Independent Test**: [How to verify this story works on its own per Test-Driven Development principle]
 
-### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 3 (MANDATORY per constitution) ⚠️
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T026 [P] [US3] Unit test for [feature/operation] in tests/test_operations.py
+- [ ] T027 [P] [US3] Test for [specific scenario] in tests/test_errors.py
+- [ ] T028 [P] [US3] Integration test for full user journey
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T029 [P] [US3] Create [Entity] in calculator/[module].py with proper type hints
+- [ ] T030 [US3] Implement [Service] in calculator/[service].py with error handling
+- [ ] T031 [US3] Implement [feature] in calculator/[location]/[file].py following Python standards
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -150,11 +152,11 @@ Examples of foundational tasks (adjust based on your project):
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] TXXX [P] Documentation updates in docs/
-- [ ] TXXX Code cleanup and refactoring
-- [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
+- [ ] TXXX [P] Documentation updates in docs/ following Python docstring standards
+- [ ] TXXX Code cleanup and refactoring following Python Language Standards
+- [ ] TXXX Performance verification to ensure operations execute under 100ms
+- [ ] TXXX [P] Additional unit tests to maintain 90%+ coverage per Code Quality Standards
+- [ ] TXXX Security hardening for error handling
 - [ ] TXXX Run quickstart.md validation
 
 ---
@@ -178,7 +180,7 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Within Each User Story
 
-- Tests (if included) MUST be written and FAIL before implementation
+- Tests (MANDATORY) MUST be written and FAIL before implementation per Test-Driven Development principle
 - Models before services
 - Services before endpoints
 - Core implementation before integration
@@ -198,13 +200,13 @@ Examples of foundational tasks (adjust based on your project):
 ## Parallel Example: User Story 1
 
 ```bash
-# Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
+# Launch all tests for User Story 1 together (mandatory):
+Task: "Unit test for basic arithmetic operations in tests/test_operations.py"
+Task: "Test for error handling (division by zero) in tests/test_errors.py"
 
-# Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
+# Launch all operations for User Story 1 together:
+Task: "Implement basic addition function in calculator/core/operations.py"
+Task: "Implement basic subtraction function in calculator/core/operations.py"
 ```
 
 ---
@@ -216,7 +218,7 @@ Task: "Create [Entity2] model in src/models/[entity2].py"
 1. Complete Phase 1: Setup
 2. Complete Phase 2: Foundational (CRITICAL - blocks all stories)
 3. Complete Phase 3: User Story 1
-4. **STOP and VALIDATE**: Test User Story 1 independently
+4. **STOP and VALIDATE**: Test User Story 1 independently following Test-Driven Development principle
 5. Deploy/demo if ready
 
 ### Incremental Delivery
@@ -245,7 +247,10 @@ With multiple developers:
 - [P] tasks = different files, no dependencies
 - [Story] label maps task to specific user story for traceability
 - Each user story should be independently completable and testable
-- Verify tests fail before implementing
+- CRITICAL: Verify tests fail before implementing (Test-Driven Development principle)
 - Commit after each task or logical group
 - Stop at any checkpoint to validate story independently
+- CRITICAL: All code must meet Python Language Standards (PEP 8, type hints, docstrings)
+- CRITICAL: All error conditions must be handled gracefully per Error Handling principle
+- CRITICAL: Maintain minimum 90% test coverage per Code Quality Standards
 - Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence

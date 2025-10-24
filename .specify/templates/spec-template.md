@@ -18,6 +18,9 @@
   - Tested independently
   - Deployed independently
   - Demonstrated to users independently
+  
+  CRITICAL: All functionality MUST have comprehensive unit tests defined BEFORE implementation begins.
+  Test scenarios MUST include error conditions and edge cases as defined in the project constitution.
 -->
 
 ### User Story 1 - [Brief Title] (Priority: P1)
@@ -27,6 +30,7 @@
 **Why this priority**: [Explain the value and why it has this priority level]
 
 **Independent Test**: [Describe how this can be tested independently - e.g., "Can be fully tested by [specific action] and delivers [specific value]"]
+**Mandatory Test Coverage**: [Define specific test cases required before implementation - per Test-Driven Development principle]
 
 **Acceptance Scenarios**:
 
@@ -42,6 +46,7 @@
 **Why this priority**: [Explain the value and why it has this priority level]
 
 **Independent Test**: [Describe how this can be tested independently]
+**Mandatory Test Coverage**: [Define specific test cases required before implementation]
 
 **Acceptance Scenarios**:
 
@@ -56,6 +61,7 @@
 **Why this priority**: [Explain the value and why it has this priority level]
 
 **Independent Test**: [Describe how this can be tested independently]
+**Mandatory Test Coverage**: [Define specific test cases required before implementation]
 
 **Acceptance Scenarios**:
 
@@ -65,51 +71,61 @@
 
 [Add more user stories as needed, each with an assigned priority]
 
-### Edge Cases
+### Edge Cases & Error Handling
 
 <!--
   ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right edge cases.
+  Fill them out with the right edge cases and error conditions.
+  
+  CRITICAL: All edge cases and error conditions from the project constitution MUST be addressed here.
+  The calculator MUST handle all error conditions gracefully per the Error Handling principle.
 -->
 
 - What happens when [boundary condition]?
 - How does system handle [error scenario]?
+- Error handling for [specific calculator error condition]?
+- Behavior under [edge case condition]?
 
 ## Requirements *(mandatory)*
 
 <!--
   ACTION REQUIRED: The content in this section represents placeholders.
   Fill them out with the right functional requirements.
+  
+  CRITICAL: All requirements MUST align with Python Language Standards and Error Handling principles
+  from the project constitution.
 -->
 
 ### Functional Requirements
 
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-001**: System MUST [specific capability following Python Language Standards - e.g., implement with proper type hints and docstrings]
+- **FR-002**: System MUST [specific capability with proper error handling - per Error Handling principle]  
+- **FR-003**: Users MUST be able to [key interaction that aligns with MVP approach]
+- **FR-004**: System MUST [requirement that follows Python best practices]
+- **FR-005**: System MUST [behavior with proper error handling and validation]
 
 *Example of marking unclear requirements:*
 
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+- **FR-006**: System MUST comply with [NEEDS CLARIFICATION: specific Python standard not specified]
+- **FR-007**: System MUST handle error [NEEDS CLARIFICATION: error handling approach not specified per constitution]
 
 ### Key Entities *(include if feature involves data)*
 
-- **[Entity 1]**: [What it represents, key attributes without implementation]
-- **[Entity 2]**: [What it represents, relationships to other entities]
+- **[Entity 1]**: [What it represents, key attributes without implementation but following Python standards]
+- **[Entity 2]**: [What it represents, relationships to other entities with proper error handling]
 
 ## Success Criteria *(mandatory)*
 
 <!--
   ACTION REQUIRED: Define measurable success criteria.
-  These must be technology-agnostic and measurable.
+  These must align with Python Calculator project standards and be measurable.
+  
+  CRITICAL: Success metrics MUST verify compliance with all constitutional principles.
 -->
 
 ### Measurable Outcomes
 
-- **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
-- **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
-- **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
-- **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+- **SC-001**: [Measurable metric that verifies Python Language Standards compliance]
+- **SC-002**: [Measurable metric that verifies Error Handling principles - e.g., calculator never crashes on valid/invalid input]
+- **SC-003**: [Test coverage metric - e.g., "All calculator operations have 90%+ code coverage"]
+- **SC-004**: [User satisfaction metric that verifies error handling and usability]
